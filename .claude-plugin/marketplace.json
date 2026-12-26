@@ -1,0 +1,12 @@
+{
+  "name": "fichamento-aula-notion",
+  "description": "Skill de fichamento de aulas no Notion",
+  "owner": { "name": "D-henrique" },
+  "plugins": [
+    {
+      "name": "fichamento-aula-notion",
+      "source": "./",
+      "description": "Transforma anotações de aula em fichas de estudo gravadas direto no Notion"
+    }
+  ]
+}
