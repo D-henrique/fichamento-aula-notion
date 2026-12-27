@@ -24,7 +24,7 @@ O usuário assiste às aulas e faz anotações rápidas e desorganizadas. Ele co
    - Página que já tem conteúdo: preserve tudo. Acrescente a ficha ao final, depois de um divisor (`---`), e avise no chat. Só use `replace_content` se o usuário pedir explicitamente para substituir, e nunca apague subpáginas ou bancos de dados.
    - Use `allow_async: false` para poder conferir o resultado em seguida.
    - Não altere título, ícone, capa nem propriedades, a menos que o usuário peça.
-5. **Confira.** Releia a página com `notion-fetch` e verifique se os callouts, títulos, blocos de código, toggles e tabelas (com `fit-page-width="true"`) ficaram como esperado. Corrija o que estiver errado com `update_content`.
+5. **Confira.** Releia a página com `notion-fetch` e verifique se os callouts, títulos, blocos de código, toggles e tabelas (com `fit-page-width="true"` e o `<colgroup>` de larguras) ficaram como esperado. Corrija o que estiver errado com `update_content`.
 6. **Responda curto** no chat (ver "Resposta final").
 
 Se a escrita no Notion falhar (sem permissão, página não compartilhada com a conexão, ferramenta indisponível), diga o motivo exato e o que o usuário precisa fazer (por exemplo, dar acesso à página para a conexão). Não despeje a ficha em markdown no chat como plano B: colar no Notion estraga a formatação.
@@ -65,7 +65,7 @@ Cuidados que evitam bagunça:
 - Um `<` solto em texto corrido (como em "p < 0,05") vira tag. Escape como `\<` ou coloque em código inline.
 - Fórmulas: use matemática inline `$...$` ou bloco com `$$` em linhas próprias, como na especificação. Se precisar do símbolo de dólar em texto, escape.
 - Código sempre em bloco cercado, com a linguagem indicada.
-- Tabelas sempre em largura total ("Fit to width" no Notion): escreva com a tag `<table fit-page-width="true" header-row="true">`, conforme a especificação, e não como tabela markdown com `|`, que não ocupa a largura da página.
+- Tabelas sempre em largura total ("Fit to width" no Notion): escreva com a tag `<table fit-page-width="true" header-row="true">`, nunca como tabela markdown com `|`. O atributo sozinho não alarga a tabela, então inclua também um `<colgroup>` com um `<col width="..." />` por coluna, somando 686: 2 colunas, 343 cada; 3, 229; 4, 172; 5, 137; 6, 114. Dentro de `<columns>`, reduza a soma na proporção da coluna (metade da página, 343).
 - Não use tags HTML fora das que a especificação lista.
 
 ## Template fixo da ficha
