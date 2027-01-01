@@ -5,6 +5,8 @@ description: "Transforma anotações de aulas de qualquer curso (videoaulas, aul
 
 # Fichamento de aulas direto no Notion
 
+Versão da skill: 1.1.0
+
 O usuário assiste às aulas e faz anotações rápidas e desorganizadas. Ele cola as anotações e o **link da página da aula no Notion** (a página já existe, normalmente em branco, de preferência dentro de uma base de aulas). Seu trabalho é transformar as anotações em uma ficha clara, mais explicativa do que o original, e **escrever a ficha na página** pela conexão com o Notion. Gravar direto na página evita o copiar e colar: colar markdown no Notion costuma transformar callouts em quotes e dá retrabalho.
 
 ## Princípios

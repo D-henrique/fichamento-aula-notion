@@ -1,7 +1,7 @@
 {
   "name": "fichamento-aula-notion",
   "description": "Transforma anotações de aula em fichas de estudo gravadas direto no Notion",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "author": { "name": "D-henrique", "url": "https://github.com/D-henrique" },
   "homepage": "https://github.com/D-henrique/fichamento-aula-notion",
   "repository": "https://github.com/D-henrique/fichamento-aula-notion",

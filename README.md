@@ -34,7 +34,7 @@ The skill is written in Brazilian Portuguese and writes its sheets in Portuguese
 
 Create a Notion database where **each lesson is a page**. With it, Claude knows which course and subject a lesson belongs to, finds the page by its title and connects it to lessons you have already written up.
 
-A simple model:
+For a quick start, [duplicate the database template in Notion](https://carpal-science-b5a.notion.site/Fichamento-de-Aulas-Modelo-448f187894c281fd8e51dc163564836e). The template is in Portuguese. To build your own instead, here is a simple model:
 
 | Property | Type | Purpose |
 |---|---|---|
@@ -59,6 +59,8 @@ Pick **one** option.
 
 Menu names change over time; if you can't find them, see the [official guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
 
+> **Claude Code requires a paid plan** (Pro, Max, Team or Enterprise) or a Claude Console account. The free claude.ai plan does not include Claude Code.
+
 ### Claude Code, as a plugin
 
 ```bash
@@ -75,8 +77,17 @@ claude plugin install fichamento-aula-notion@fichamento-aula-notion
 git clone https://github.com/D-henrique/fichamento-aula-notion.git
 ```
 
+macOS and Linux:
+
 ```bash
 mkdir -p ~/.claude/skills && cp -r fichamento-aula-notion/skills/fichamento-aula-notion ~/.claude/skills/
+```
+
+Windows (PowerShell):
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+Copy-Item -Recurse -Force fichamento-aula-notion\skills\fichamento-aula-notion "$HOME\.claude\skills\"
 ```
 
 ## Connecting Notion

@@ -32,7 +32,7 @@ Você cola as anotações e o link da página da aula. O Claude monta a ficha e 
 
 Crie uma base de dados no Notion em que **cada aula é uma página**. Com ela, o Claude entende de qual curso e disciplina é a aula, encontra a página pelo título e faz conexões com aulas que você já fichou.
 
-Um modelo simples:
+Para começar rápido, [duplique o modelo de base no Notion](https://carpal-science-b5a.notion.site/Fichamento-de-Aulas-Modelo-448f187894c281fd8e51dc163564836e). Se preferir montar do zero, um modelo simples:
 
 | Propriedade | Tipo | Para quê |
 |---|---|---|
@@ -57,6 +57,8 @@ Escolha **uma** das opções.
 
 Os nomes dos menus mudam com o tempo; se não encontrar, veja o [guia oficial](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
 
+> **Claude Code exige plano pago** (Pro, Max, Team ou Enterprise) ou uma conta do Claude Console. O plano gratuito do claude.ai não inclui o Claude Code.
+
 ### Claude Code, como plugin
 
 ```bash
@@ -73,8 +75,17 @@ claude plugin install fichamento-aula-notion@fichamento-aula-notion
 git clone https://github.com/D-henrique/fichamento-aula-notion.git
 ```
 
+macOS e Linux:
+
 ```bash
 mkdir -p ~/.claude/skills && cp -r fichamento-aula-notion/skills/fichamento-aula-notion ~/.claude/skills/
+```
+
+Windows (PowerShell):
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+Copy-Item -Recurse -Force fichamento-aula-notion\skills\fichamento-aula-notion "$HOME\.claude\skills\"
 ```
 
 ## Conectar o Notion

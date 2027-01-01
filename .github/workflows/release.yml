@@ -1,0 +1,47 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Conferir versão e extrair notas
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          plugin="$(jq -r .version .claude-plugin/plugin.json)"
+          if [ "$plugin" != "$version" ]; then
+            echo "::error::plugin.json está em $plugin, mas a etiqueta é $GITHUB_REF_NAME"
+            exit 1
+          fi
+          if ! grep -qxF "Versão da skill: $version" skills/fichamento-aula-notion/SKILL.md; then
+            echo "::error::SKILL.md não declara a versão $version"
+            exit 1
+          fi
+          awk -v v="$version" '
+            index($0, "## [" v "]") == 1 { found = 1; next }
+            found && (/^## \[/ || /^\[[0-9]/) { exit }
+            found
+          ' CHANGELOG.md > "$RUNNER_TEMP/notas.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notas.md"; then
+            echo "::error::CHANGELOG.md não tem a seção $version"
+            exit 1
+          fi
+
+      - name: Gerar o .zip
+        run: git archive --format=zip -o "$RUNNER_TEMP/fichamento-aula-notion.zip" "HEAD:skills" fichamento-aula-notion
+
+      - name: Publicar a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP/fichamento-aula-notion.zip" \
+            --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notas.md" --verify-tag
